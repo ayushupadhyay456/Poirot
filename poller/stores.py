@@ -6,8 +6,9 @@ import os
 class FileStore:
     """Keeps the checkpoint in a small local JSON file. Good for running on your own machine."""
 
-    def __init__(self, path="checkpoint.json"):
+    def __init__(self, path="checkpoint.json", read_only=False):
         self.path = path
+        self.read_only = read_only  # read_only = dry run: look, but never write
 
     def get(self):
         try:
@@ -17,6 +18,8 @@ class FileStore:
             return None
 
     def set(self, timestamp_ms):
+        if self.read_only:
+            return
         tmp_path = self.path + ".tmp"
         with open(tmp_path, "w") as f:
             json.dump({"checkpoint_ms": timestamp_ms}, f)

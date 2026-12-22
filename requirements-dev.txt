@@ -1,2 +1,4 @@
 boto3
+slack_sdk
+python-dotenv
 pytest

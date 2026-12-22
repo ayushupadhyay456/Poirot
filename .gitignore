@@ -4,6 +4,13 @@ __pycache__/
 samconfig.toml
 checkpoint.json
 checkpoint.json.tmp
+incidents.json
+incidents.json.tmp
 .env
-*.env
 *.csv
+.env
+.venv/
+__pycache__/
+checkpoint.json
+incidents.json
+sim_*.json*
